@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clienti</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a th:href="@{/}">Acasa</a>
+    <a th:href="@{/clienti}">Clienti</a>
+    <a th:href="@{/produse}">Produse</a>
+    <a th:href="@{/facturi}">Facturi</a>
+</div>
+
+<div class="container">
+    <div class="card-header">Clienti</div>
+    <div class="card-body">
+
+        <a class="add-link" th:href="@{/clienti/nou}">+ Client nou</a>
+
+        <table>
+            <tr>
+                <th>Denumire</th>
+                <th>CUI</th>
+                <th>Adresa</th>
+                <th>Oras</th>
+                <th>Judet</th>
+                <th>Tara</th>
+                <th>Actiuni</th>
+            </tr>
+            <tr th:each="c : ${clienti}">
+                <td th:text="${c.denumire}"></td>
+                <td th:text="${c.cui}"></td>
+                <td th:text="${c.adresa}"></td>
+                <td th:text="${c.oras}"></td>
+                <td th:text="${c.judet}"></td>
+                <td th:text="${c.tara}"></td>
+                <td>
+                    <a th:href="@{/clienti/editare/{id}(id=${c.id})}">Editeaza</a>
+                    <a th:href="@{/clienti/stergere/{id}(id=${c.id})}">Sterge</a>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

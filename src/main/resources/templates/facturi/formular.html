@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Emitere factura</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+    <script>
+        function adaugaLinie() {
+            var tabel = document.getElementById("liniiTabel");
+            var randNou = tabel.rows[1].cloneNode(true);
+            tabel.appendChild(randNou);
+        }
+    </script>
+</head>
+<body>
+
+<div class="navbar">
+    <a th:href="@{/}">Acasa</a>
+    <a th:href="@{/clienti}">Clienti</a>
+    <a th:href="@{/produse}">Produse</a>
+    <a th:href="@{/facturi}">Facturi</a>
+</div>
+
+<div class="container">
+    <div class="card-header">Emitere factura noua</div>
+    <div class="card-body">
+
+        <form th:action="@{/facturi/salveaza}" method="post">
+
+            <label>Client:</label>
+            <select name="clientId">
+                <option th:each="c : ${clienti}" th:value="${c.id}" th:text="${c.denumire}"></option>
+            </select>
+
+            <label>Serie:</label>
+            <input type="text" name="serie">
+
+            <label>Numar:</label>
+            <input type="text" name="numar">
+
+            <h3>Linii factura</h3>
+            <table id="liniiTabel">
+                <tr>
+                    <th>Produs</th>
+                    <th>Cantitate</th>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="produsId">
+                            <option th:each="p : ${produse}" th:value="${p.id}" th:text="${p.denumire}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="number" name="cantitate" value="1">
+                    </td>
+                </tr>
+            </table>
+
+            <button type="button" onclick="adaugaLinie()">+ Adauga linie</button>
+
+            <br>
+            <button type="submit">Emite si genereaza XML</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Produs</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a th:href="@{/}">Acasa</a>
+    <a th:href="@{/clienti}">Clienti</a>
+    <a th:href="@{/produse}">Produse</a>
+    <a th:href="@{/facturi}">Facturi</a>
+</div>
+
+<div class="container">
+    <div class="card-header">Produs</div>
+    <div class="card-body">
+
+        <form th:action="@{/produse/salveaza}" th:object="${produs}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Denumire:</label>
+            <input type="text" th:field="*{denumire}">
+
+            <label>Pret unitar:</label>
+            <input type="number" step="0.01" th:field="*{pretUnitar}">
+
+            <label>Unitate masura:</label>
+            <input type="text" th:field="*{unitateMasura}">
+
+            <label>Cota TVA (%):</label>
+            <input type="number" step="0.01" th:field="*{cotaTva}">
+
+            <br>
+            <button type="submit">Salveaza</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Produse</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a th:href="@{/}">Acasa</a>
+    <a th:href="@{/clienti}">Clienti</a>
+    <a th:href="@{/produse}">Produse</a>
+    <a th:href="@{/facturi}">Facturi</a>
+</div>
+
+<div class="container">
+    <div class="card-header">Produse</div>
+    <div class="card-body">
+
+        <a class="add-link" th:href="@{/produse/nou}">+ Produs nou</a>
+
+        <table>
+            <tr>
+                <th>Denumire</th>
+                <th>Pret unitar</th>
+                <th>Unitate masura</th>
+                <th>Cota TVA (%)</th>
+                <th>Actiuni</th>
+            </tr>
+            <tr th:each="p : ${produse}">
+                <td th:text="${p.denumire}"></td>
+                <td th:text="${p.pretUnitar}"></td>
+                <td th:text="${p.unitateMasura}"></td>
+                <td th:text="${p.cotaTva}"></td>
+                <td>
+                    <a th:href="@{/produse/editare/{id}(id=${p.id})}">Editeaza</a>
+                    <a th:href="@{/produse/stergere/{id}(id=${p.id})}">Sterge</a>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

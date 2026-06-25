@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="Invoice">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="CustomizationID" type="xs:string"/>
+                <xs:element name="ID" type="xs:string"/>
+                <xs:element name="IssueDate" type="xs:string"/>
+                <xs:element name="AccountingSupplierParty" type="PartyType"/>
+                <xs:element name="AccountingCustomerParty" type="PartyType"/>
+                <xs:element name="InvoiceLine" type="InvoiceLineType" maxOccurs="unbounded"/>
+                <xs:element name="TaxExclusiveAmount" type="xs:decimal"/>
+                <xs:element name="TaxAmount" type="xs:decimal"/>
+                <xs:element name="PayableAmount" type="xs:decimal"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="PartyType">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="CompanyID" type="xs:string"/>
+            <xs:element name="StreetName" type="xs:string"/>
+            <xs:element name="CityName" type="xs:string"/>
+            <xs:element name="CountrySubentity" type="xs:string"/>
+            <xs:element name="Country" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="InvoiceLineType">
+        <xs:sequence>
+            <xs:element name="ID" type="xs:string"/>
+            <xs:element name="Item" type="xs:string"/>
+            <xs:element name="InvoicedQuantity" type="xs:int"/>
+            <xs:element name="PriceAmount" type="xs:decimal"/>
+            <xs:element name="LineExtensionAmount" type="xs:decimal"/>
+            <xs:element name="TaxAmount" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

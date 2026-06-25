@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Facturi</title>
+    <link rel="stylesheet" th:href="@{/css/stil.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a th:href="@{/}">Acasa</a>
+    <a th:href="@{/clienti}">Clienti</a>
+    <a th:href="@{/produse}">Produse</a>
+    <a th:href="@{/facturi}">Facturi</a>
+</div>
+
+<div class="container">
+    <div class="card-header">Facturi emise</div>
+    <div class="card-body">
+
+        <a class="add-link" th:href="@{/facturi/nou}">+ Emite factura noua</a>
+
+        <table>
+            <tr>
+                <th>Serie / Numar</th>
+                <th>Client</th>
+                <th>Total</th>
+                <th>Stare validare</th>
+                <th>Actiuni</th>
+            </tr>
+            <tr th:each="factura : ${facturi}">
+                <td th:text="${factura.serie + ' ' + factura.numar}"></td>
+                <td th:text="${factura.client.denumire}"></td>
+                <td th:text="${factura.total}"></td>
+                <td th:text="${factura.stareValidare}"></td>
+                <td>
+                    <a th:href="@{/facturi/{id}/xml(id=${factura.id})}">Descarca XML</a>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
